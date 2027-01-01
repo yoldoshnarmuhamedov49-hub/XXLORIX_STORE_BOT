@@ -1,0 +1,21 @@
+# Render Blueprint — https://dashboard.render.com/blueprint/new?repo=<SIZNING_REPO_URL>
+# TOKEN bu yerda YOZILMAYGAN: Blueprint yaratishda Render uni so'raydi (sync: false).
+services:
+  - type: web
+    name: xxlorix-store-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_ID
+        value: "8745855956"
+      - key: CARD_NUMBER
+        value: "4916 9903 7533 0476"
+      - key: CARD_HOLDER
+        value: "M.A"
+      - key: CARD_BANK
+        value: "Uzum Visa"
